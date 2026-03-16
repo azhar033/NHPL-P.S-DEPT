@@ -1,0 +1,21 @@
+a{
+display:block;
+width:220px;
+margin:10px auto;
+padding:12px;
+background:#4CAF50;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+a{
+padding:10px;
+text-decoration:none;
+}
+.menu{
+background:#333;
+padding:10px;
+text-align:center;
+}
+

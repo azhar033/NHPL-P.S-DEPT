@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      text-align:center;
+      padding:30px;
+    }
+    h1{
+      color:#222;
+    }
+    button{
+      display:block;
+      width:220px;
+      margin:10px auto;
+      padding:10px;
+      background:#0073e6;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    button:hover{
+      background:#005bb5;
+    }
+    h2{
+      margin-top:30px;
+      color:#0073e6;
+    }
+    .noticeBox, .pdfBox{
+      background:white;
+      margin:10px auto;
+      padding:15px;
+      width:80%;
+      border-radius:8px;
+      text-align:left;
+      border:1px solid #ccc;
+      display:none; /* Initially hidden */
+    }
+    .noticeBox h3, .pdfBox a{
+      color:#0073e6;
+      margin:0;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Student Dashboard</h1>
+
+<!-- Departmental Notices -->
+<h2>DEPARTMENTAL NOTICES</h2>
+<button id="showNoticesBtn">Show Notices</button>
+<div id="noticeSection"></div>
+
+<!-- Study Material -->
+<h2>STUDY MATERIAL</h2>
+<button id="showPDFsBtn">Download PDFs</button>
+<div id="pdfSection"></div>
+
+<!-- Student Help -->
+<h2>Student Help</h2>
+<a href="doubt.html">Ask Doubt</a>
+<a href="contact.html">Teacher Contact</a>
+
+<!-- Logout -->
+<a href="index.html">Logout</a>
+
+<script>
+// Load notices from localStorage
+let storedNotices = JSON.parse(localStorage.getItem('notices')) || [];
+const noticeSection = document.getElementById('noticeSection');
+storedNotices.forEach(n => {
+  const div = document.createElement('div');
+  div.className = "noticeBox";
+  div.innerHTML = `<h3>${n.title}</h3><p>${n.content}</p>`;
+  noticeSection.appendChild(div);
+});
+
+// Load PDFs from localStorage
+let storedPDFs = JSON.parse(localStorage.getItem('pdfs')) || [];
+const pdfSection = document.getElementById('pdfSection');
+storedPDFs.forEach(p => {
+  const div = document.createElement('div');
+  div.className = "pdfBox";
+  div.innerHTML = `<a href="${p.link}" target="_blank">${p.title}</a>`;
+  pdfSection.appendChild(div);
+});
+
+// Show/hide logic for notices
+document.getElementById('showNoticesBtn').addEventListener('click', () => {
+  const boxes = document.querySelectorAll('.noticeBox');
+  boxes.forEach(b => b.style.display = (b.style.display === 'block') ? 'none' : 'block');
+});
+
+// Show/hide logic for PDFs
+document.getElementById('showPDFsBtn').addEventListener('click', () => {
+  const boxes = document.querySelectorAll('.pdfBox');
+  boxes.forEach(b => b.style.display = (b.style.display === 'block') ? 'none' : 'block');
+});
+</script>
+
+</body>
+</html>

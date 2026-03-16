@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Login</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      text-align:center;
+      padding:50px;
+    }
+    h2{
+      color:#222;
+    }
+    input{
+      padding:10px;
+      width:250px;
+      margin:5px;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+    button{
+      padding:10px 20px;
+      background:#4CAF50;
+      color:white;
+      border:none;
+      border-radius:5px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    button:hover{
+      background:#45a049;
+    }
+    #message{
+      color:red;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Student Login</h2>
+
+<form id="loginForm">
+  <input type="text" id="name" placeholder="Name" required><br>
+  <input type="text" id="roll" placeholder="Roll Number" required><br>
+  <input type="password" id="password" placeholder="Password" required><br><br>
+  <button type="submit">Login</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+const allowedStudents = [
+  {name:"AZHAR", roll:"23/PL/033", password:"AZHAR123"},
+  {name:"MORIOM", roll:"23/PL/026", password:"MORIOM123"},
+  {name:"Sara", roll:"103", password:"sara123"},
+  {name:"ABHI GUPTA", roll:"23/PL/038", password:"ABHI123"} // Add more students here
+];
+
+const loginForm = document.getElementById('loginForm');
+const message = document.getElementById('message');
+
+loginForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const roll = document.getElementById('roll').value;
+  const password = document.getElementById('password').value;
+
+  const student = allowedStudents.find(s => s.name === name && s.roll === roll && s.password === password);
+
+  if(student){
+    window.location.href = "student-dashboard.html"; // Redirect to dashboard
+  } else {
+    message.textContent = "Invalid Name / Roll / Password";
+  }
+});
+</script>
+
+</body>
+</html>

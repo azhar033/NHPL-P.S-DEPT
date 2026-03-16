@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      font-family: Arial;
+      background:#e6f0ff;
+      text-align:center;
+      padding:30px;
+    }
+    h1{
+      color:#222;
+    }
+    a, button{
+      display:block;
+      width:250px;
+      margin:15px auto;
+      padding:12px;
+      background:#0073e6;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+    }
+    a:hover, button:hover{
+      background:#005bb5;
+    }
+    input, textarea{
+      padding:10px;
+      width:250px;
+      margin:5px;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+    #msg, #pdfMsg{
+      color:green;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+<hr>
+
+<!-- Upload Notes PDF -->
+<h3>Upload Notes PDF</h3>
+<form id="pdfForm">
+  <input type="text" id="pdfTitle" placeholder="PDF Title" required><br><br>
+  <input type="text" id="pdfLink" placeholder="PDF Link / URL" required><br><br>
+  <button type="submit">Upload PDF</button>
+</form>
+<p id="pdfMsg"></p>
+
+<!-- Post Notice -->
+<h3>Post New Notice</h3>
+<form id="noticeForm">
+  <input type="text" id="noticeTitle" placeholder="Notice Title" required><br><br>
+  <textarea id="noticeContent" placeholder="Notice Content" required></textarea><br><br>
+  <button type="submit">Post Notice</button>
+</form>
+<p id="msg"></p>
+
+<!-- View Student Doubts -->
+<a href="#">View Student Doubts</a>
+
+<!-- Teacher Information -->
+<a href="#">Teacher Information</a>
+
+<!-- Logout -->
+<a href="index.html">Logout</a>
+
+<script>
+// Notices storage
+let notices = JSON.parse(localStorage.getItem('notices')) || [];
+const noticeForm = document.getElementById('noticeForm');
+const msg = document.getElementById('msg');
+
+noticeForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const title = document.getElementById('noticeTitle').value;
+  const content = document.getElementById('noticeContent').value;
+
+  notices.push({title, content});
+  localStorage.setItem('notices', JSON.stringify(notices));
+  msg.textContent = "Notice posted!";
+  noticeForm.reset();
+});
+
+// PDFs storage
+let pdfs = JSON.parse(localStorage.getItem('pdfs')) || [];
+const pdfForm = document.getElementById('pdfForm');
+const pdfMsg = document.getElementById('pdfMsg');
+
+pdfForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const title = document.getElementById('pdfTitle').value;
+  const link = document.getElementById('pdfLink').value;
+
+  pdfs.push({title, link});
+  localStorage.setItem('pdfs', JSON.stringify(pdfs));
+  pdfMsg.textContent = "PDF uploaded!";
+  pdfForm.reset();
+});
+</script>
+
+</body>
+</html>
